@@ -86,8 +86,8 @@ class cleanup extends \core\task\scheduled_task {
     /**
      * Delete old events
      *
-     * @param $DB
-     * @param $event
+     * @param \moodle_database $DB Database
+     * @param \stdClass $event Event record
      * @return void
      */
     private function delete_event($DB, $event): void {
