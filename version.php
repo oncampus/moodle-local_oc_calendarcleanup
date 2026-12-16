@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_oc_calendarcleanup';
-$plugin->release = '4.6.0';
-$plugin->version = 2026110200;
+$plugin->release = '4.7.0';
+$plugin->version = 2026121600;
 $plugin->requires = 2026100500;
 $plugin->supported = [503, 503];
 $plugin->maturity = MATURITY_STABLE;

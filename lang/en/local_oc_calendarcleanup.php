@@ -28,7 +28,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['pluginname'] = 'OC Calendarcleanup';
 $string['privacy:metadata'] = "This plugin only cleans up old calendar entries and does not save any data.";
 
-$string['retentiondays'] = 'Retentiondays';
-$string['retentiondays_desc'] = 'Enter how many days of calendar entries are deleted.';
+$string['retentiondays'] = 'Retention period';
+$string['retentiondays_desc'] = 'Calendar entries that ended longer ago than this period are deleted.';
 
 $string['taskname'] = 'Deletes old calendar entries';

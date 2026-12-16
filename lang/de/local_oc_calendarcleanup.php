@@ -28,7 +28,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['pluginname'] = 'OC Kalender Aufräumarbeiten';
 $string['privacy:metadata'] = "Dieses Plugin räumt nur veraltete Kalendereinträge auf und speichert keine Daten.";
 
-$string['retentiondays'] = 'Kalendereinträge löschen wenn älter als: ';
-$string['retentiondays_desc'] = 'Gib ein nach wieviel Tagen Kalendereinträge gelöscht werden.';
+$string['retentiondays'] = 'Aufbewahrungsdauer';
+$string['retentiondays_desc'] = 'Kalendereinträge, deren Ende länger als diese Dauer zurückliegt, werden gelöscht.';
 
 $string['taskname'] = 'Löscht alte Kalendereinträge';
