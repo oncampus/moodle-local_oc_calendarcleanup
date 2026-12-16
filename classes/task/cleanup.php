@@ -24,15 +24,10 @@ use core\task\scheduled_task;
 use dml_exception;
 use Exception;
 use moodle_database;
-use stdClass;
-
-defined('MOODLE_INTERNAL') || die();
-require_once($CFG->dirroot . '/calendar/lib.php');
 
 /**
  * Cron task class
  *
- * @package     local
  * @package     local_oc_calendarcleanup
  * @copyright   2025 oncampus GmbH <support@oncampus.de>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -64,11 +59,14 @@ class cleanup extends scheduled_task {
      * @throws dml_exception
      */
     public function execute(): void {
-        // Charge the setting for the retention period in days.
+        global $CFG;
+        require_once($CFG->dirroot . '/calendar/lib.php');
+
+        // Retention period in seconds.
         $timeperiod = get_config('local_oc_calendarcleanup', 'retention_days');
         $cutoff = di::get(clock::class)->time() - $timeperiod;
 
-        $events = $this->db->get_records_select('event', 'timestart < ?', [$cutoff], fields: 'id, name');
+        $events = $this->db->get_records_select('event', 'timestart < ?', [$cutoff], fields: 'id, name, timestart, timeduration');
         mtrace('Start delete_old_events task');
         foreach ($events as $event) {
             $timeend = $event->timestart + $event->timeduration;
@@ -78,7 +76,7 @@ class cleanup extends scheduled_task {
 
             try {
                 $this->delete_event($event->id, $event->name);
-            } catch (dml_exception $e) {
+            } catch (Exception $e) {
                 // General error treatment for unexpected errors.
                 mtrace("Database error: " . $e->getMessage());
             }
